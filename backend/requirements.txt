@@ -1,0 +1,13 @@
+# Backend
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+sqlalchemy
+python-dotenv
+
+# HTTP client
+httpx
+
+# Testing
+pytest
