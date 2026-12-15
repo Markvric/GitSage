@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from app.api.routes import issues
+from app.api.routes import github, issues
 
 
 app = FastAPI(
@@ -9,9 +9,19 @@ app = FastAPI(
     version="0.1.0",
 )
 
+app.include_router(issues.router, prefix="/api/v1")
+app.include_router(github.router, prefix="/api/v1")
+
+
+
 
 app.include_router(
     issues.router,
+    prefix="/api/v1",
+)
+
+app.include_router(
+    github.router,
     prefix="/api/v1",
 )
 

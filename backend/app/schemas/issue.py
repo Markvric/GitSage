@@ -7,6 +7,9 @@ from pydantic import BaseModel, ConfigDict, Field
 class IssueCreate(BaseModel):
     """Schema for creating an issue from GitHub data."""
 
+    github_created_at: datetime | None = None
+    github_updated_at: datetime | None = None
+
     github_issue_id: int = Field(gt=0)
     repository: str = Field(min_length=1, max_length=255)
     issue_number: int = Field(gt=0)
