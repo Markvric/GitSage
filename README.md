@@ -216,7 +216,7 @@ GitSage/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/GitSage.git
+git clone https://github.com/Markvric/GitSage.git
 cd GitSage
 ```
 
