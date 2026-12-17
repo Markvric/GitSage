@@ -3,7 +3,7 @@
 
 GitSage is an intelligent issue management platform designed to help open-source maintainers understand, classify, and organize GitHub issues more efficiently using Machine Learning.
 
-It integrates GitHub issue synchronization, automated issue classification, prediction confidence, and an interactive dashboard into one unified workflow.
+It combines GitHub issue synchronization, automated text classification, prediction confidence, and an interactive dashboard into a unified workflow.
 
 ---
 
@@ -23,10 +23,10 @@ GitSage aims to reduce this manual effort by applying machine learning to issue 
   - Feature
   - Question
 - **Prediction Confidence:** Displays the model's confidence score for each prediction.
-- **Prediction Explanation:** Provides a concise explanation containing the predicted category, model score, and model version.
-- **Issue Management:** Stores and retrieves synchronized issues through a local database.
+- **Prediction Explanation:** Provides a concise, template-based explanation containing the predicted category, confidence score, and model version.
+- **Issue Management:** Stores and retrieves synchronized issues through a local SQLite database.
 - **Interactive Dashboard:** Explore issues, search, filter by category and state, and inspect individual issue details.
-- **Idempotent Synchronization:** Updates existing issues rather than creating duplicate database records during repeated synchronization.
+- **Idempotent Synchronization:** Updates existing issues instead of creating duplicate database records during repeated synchronization.
 - **Prediction Preservation:** Avoids unnecessary predictions when an existing issue's title and body have not changed.
 
 ## Technology Stack
@@ -54,13 +54,12 @@ GitSage aims to reduce this manual effort by applying machine learning to issue 
                      v
              FastAPI Backend
                      |
+              Issue Processing
+                     |
            +---------+---------+
            |                   |
            v                   v
-     Issue Processing     SQLite Database
-           |
-           v
-      ML Predictor
+      ML Predictor        SQLite Database
            |
            v
    TF-IDF Feature Extraction
@@ -72,31 +71,32 @@ GitSage aims to reduce this manual effort by applying machine learning to issue 
    Category + Confidence
            |
            v
+      Stored Prediction
+           |
+           v
        React Dashboard
 ```
 
 ## Machine Learning Approach
 
-GitSage uses a supervised text-classification approach.
+GitSage uses supervised machine learning for text-based issue classification.
 
 ### Dataset
 
-The initial model development uses the NLBSE 2024 Issue Report Classification dataset.
+Model development uses the NLBSE 2024 Issue Report Classification dataset.
 
-The dataset contains 3,000 issue records divided into:
-- 1,500 training records
-- 1,500 test records
+The selected model-development data contains 1,500 records, balanced across three categories:
 
-It contains three categories:
-- Bug
-- Feature
-- Question
+- Bug: 500 records
+- Feature: 500 records
+- Question: 500 records
 
-The dataset includes issues from five repositories.
+The data includes issues from five repositories.
 
 ### Data Processing
 
 The preprocessing pipeline includes:
+
 - Unicode normalization.
 - Line-ending and whitespace normalization.
 - HTML comment removal.
@@ -110,7 +110,7 @@ Technical terminology, URLs, Markdown, and code content are preserved during pre
 
 GitSage uses separate TF-IDF vectorizers for issue titles and issue bodies.
 
-The resulting feature representations are combined with different weights:
+The resulting feature representations are combined using different weights:
 
 | Feature | Weight |
 |---|---:|
@@ -119,15 +119,15 @@ The resulting feature representations are combined with different weights:
 
 ### Classification Model
 
-The production classifier uses Logistic Regression with class weighting.
+The classifier uses Logistic Regression with class weighting.
 
 The selected configuration assigns additional weight to the bug category to improve bug detection.
 
-Model artifact:
+**Model artifact:**
 
 `models/gitsage_issue_classifier_e4.joblib`
 
-Model version:
+**Model version:**
 
 `gitsage-e4-v1`
 
@@ -143,11 +143,13 @@ The model was evaluated using five-fold GroupKFold cross-validation, grouping re
 
 **Evaluation limitations:**
 
-These are exploratory grouped cross-validation results used during model selection. They are not independent final test-set results.
+These metrics are grouped cross-validation results used during model selection. They are not independent final holdout test results.
 
-The dataset is balanced across its three categories, so real-world GitHub issue distributions may produce different results.
+The dataset is balanced across three categories, so real-world GitHub issue distributions may produce different results.
 
-The current model is a baseline system intended for further evaluation and improvement.
+Prediction confidence represents the classifier's output and should not be interpreted as a guarantee that a prediction is correct.
+
+The current classifier is a baseline system intended for further evaluation and improvement.
 
 ## Current Feature Status
 
@@ -160,8 +162,8 @@ The current model is a baseline system intended for further evaluation and impro
 | SQLite persistence | Implemented |
 | Interactive dashboard | Implemented |
 | Search and filtering | Implemented |
-| Priority prediction | Not yet implemented |
-| Semantic duplicate detection | Not yet implemented |
+| Priority prediction | Not implemented |
+| Semantic duplicate detection | Not implemented |
 
 Unavailable features are explicitly shown as unavailable rather than displaying fabricated predictions.
 
@@ -169,80 +171,103 @@ Unavailable features are explicitly shown as unavailable rather than displaying 
 
 ```text
 GitSage/
-│
-├── backend/
-│   ├── app/
-│   │   ├── api/
-│   │   ├── core/
-│   │   ├── database/
-│   │   ├── integrations/
-│   │   ├── ml/
-│   │   ├── schemas/
-│   │   └── services/
-│   │
-│   └── tests/
-│
-├── frontend/
-│   ├── src/
-│   ├── package.json
-│   └── vite.config.ts
-│
-├── models/
-│   ├── gitsage_issue_classifier_e4.joblib
-│   ├── gitsage_model_metadata.json
-│   └── class_weights_metrics.json
-│
-├── research/
-│   └── dataset/
-│
-├── datasets/
-│   └── (local research datasets; not included in Git)
-│
-├── docs/
-├── tests/
-├── .gitignore
-├── README.md
-└── requirements.txt
+|
+|-- backend/
+|   |-- app/
+|   |   |-- api/
+|   |   |-- core/
+|   |   |-- database/
+|   |   |-- integrations/
+|   |   |-- ml/
+|   |   |-- schemas/
+|   |   |-- services/
+|   |
+|   |-- tests/
+|   |-- requirements.txt
+|
+|-- frontend/
+|   |-- src/
+|   |-- public/
+|   |-- package.json
+|   |-- package-lock.json
+|   |-- vite.config.ts
+|
+|-- models/
+|   |-- gitsage_issue_classifier_e4.joblib
+|
+|-- research/
+|   |-- dataset/
+|
+|-- datasets/
+|   |-- (local research datasets)
+|
+|-- docs/
+|-- tests/
+|-- main.py
+|-- pytest.ini
+|-- .env.example
+|-- .gitignore
+|-- README.md
 ```
 
 ## Installation and Setup
 
 ### Prerequisites
 
+- Windows 10/11
 - Python 3.13
 - Node.js and npm
 - Git
+- Internet connection for installing dependencies and synchronizing GitHub issues
 
 ### 1. Clone the repository
 
-```bash
+```powershell
 git clone https://github.com/Markvric/GitSage.git
 cd GitSage
 ```
 
-Replace `YOUR_USERNAME` with the GitHub account that hosts the repository.
+### 2. Automated environment setup
 
-### 2. Set up the Python environment
+GitSage includes a setup script that automates the dependency installation process.
 
-Windows PowerShell:
-
-```powershell
-py -3.13 -m venv .venv
-& .\.venv\Scripts\Activate.ps1
-```
-
-### 3. Install backend dependencies
+From the project root, execute:
 
 ```powershell
-pip install -r backend/requirements.txt
+py -3.13 main.py
 ```
+
+The setup script automatically:
+
+1. Checks the required project files.
+2. Verifies Node.js and npm availability.
+3. Creates the Python virtual environment if it does not exist.
+4. Installs backend dependencies from `backend/requirements.txt`.
+5. Checks Python dependency consistency.
+6. Installs frontend dependencies using `npm ci`.
+
+There is no need to manually create the virtual environment or install the dependencies separately.
+
+### 3. Optional GitHub configuration
+
+GitSage can synchronize public repositories without a personal access token.
+
+For authenticated requests, create a `.env` file in the project root using `.env.example` as a reference.
+
+Configure the GitHub token:
+
+```env
+GITHUB_TOKEN=your_github_token
+```
+
+Do not commit your `.env` file or expose your token publicly.
 
 ### 4. Start the backend
 
-From the project root:
+Open a terminal in the project root:
 
 ```powershell
-python -m uvicorn app.main:app --reload --app-dir backend
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --app-dir backend
 ```
 
 Backend:
@@ -253,14 +278,13 @@ Interactive API documentation:
 
 `http://127.0.0.1:8000/docs`
 
-### 5. Set up the frontend
+### 5. Start the frontend
 
 Open another terminal:
 
 ```powershell
 cd frontend
-npm install
-npm run dev
+npm.cmd run dev
 ```
 
 Frontend:
@@ -297,27 +321,41 @@ GitSage includes automated backend tests covering:
 - Prediction refresh after issue-content changes.
 - Health endpoint.
 
-Run the test suite:
+Run the test suite from the project root:
 
 ```powershell
-python -m pytest -v
+.\.venv\Scripts\python.exe -m pytest backend/tests -v
 ```
 
-Latest verified result:
+**Latest verified result: 32 passed, 0 failed.**
 
-**32 passed, 0 failed.**
+The frontend production build can be verified using:
+
+```powershell
+cd frontend
+npm.cmd run build
+```
 
 ## Dataset and Licensing
 
 The project uses the NLBSE 2024 Issue Report Classification dataset for model development.
 
-The dataset's separate redistribution terms have not been conclusively established. The repository therefore does not redistribute the raw or processed dataset files.
+The dataset's separate redistribution terms have not been conclusively established. Therefore, the repository does not redistribute the raw or processed dataset files.
 
 Dataset attribution and licensing research are documented in:
 
 `research/dataset/dataset_sources.md`
 
 Please verify the original dataset terms before obtaining or redistributing dataset copies.
+
+## Limitations
+
+- Classification is limited to three categories: Bug, Feature, and Question.
+- Model performance may vary across repositories and real-world issue distributions.
+- Prediction confidence does not guarantee classification correctness.
+- Prediction explanations are template-based rather than generated by a language model.
+- Priority prediction and semantic duplicate detection are not currently implemented.
+- GitHub synchronization requires an internet connection.
 
 ## Future Improvements
 
