@@ -26,9 +26,18 @@ def test_sync_creates_new_issue(test_db, sample_github_issue):
         [sample_github_issue],
     )
 
+    stored_issue = test_db.query(Issue).first()
+
     assert result["created"] == 1
     assert result["updated"] == 0
+    assert result["predicted"] == 1
     assert result["total_processed"] == 1
+
+    assert stored_issue.predicted_category in {
+        "bug", "feature", "question"
+    }
+    assert stored_issue.classification_confidence is not None
+    assert stored_issue.prediction_model_version == "gitsage-e4-v1"
 
     assert test_db.query(Issue).count() == 1
 
@@ -47,6 +56,7 @@ def test_sync_does_not_create_duplicates(
 
     assert result["created"] == 0
     assert result["updated"] == 1
+    assert result["predicted"] == 0
 
     assert test_db.query(Issue).count() == 1
 
@@ -73,13 +83,61 @@ def test_sync_updates_existing_issue(
     stored_issue = test_db.query(Issue).first()
 
     assert result["updated"] == 1
+    assert result["predicted"] == 1
+
     assert stored_issue.title == "Dashboard loading problem fixed"
     assert stored_issue.state == "closed"
 
     assert test_db.query(Issue).count() == 1
 
 
-def test_sync_preserves_ml_predictions(
+def test_sync_refreshes_prediction_when_content_changes(
+    test_db,
+    sample_github_issue,
+):
+
+    sync_github_issues(test_db, [sample_github_issue])
+
+    stored_issue = test_db.query(Issue).first()
+
+    stored_issue.predicted_category = "bug"
+    stored_issue.predicted_priority = "high"
+    stored_issue.classification_confidence = 0.94
+    stored_issue.prediction_model_version = "test-model-v1"
+
+    stored_issue.duplicate_of_issue_id = 999
+    stored_issue.duplicate_similarity = 0.91
+
+    test_db.commit()
+
+    updated_issue = sample_github_issue.model_copy(
+        update={
+            "title": "Updated dashboard issue",
+        }
+    )
+
+    result = sync_github_issues(test_db, [updated_issue])
+
+    refreshed_issue = test_db.query(Issue).first()
+
+    assert result["predicted"] == 1
+
+    assert refreshed_issue.title == "Updated dashboard issue"
+
+    # Classification should be refreshed.
+    assert refreshed_issue.predicted_category in {
+        "bug", "feature", "question"
+    }
+    assert refreshed_issue.prediction_model_version == "gitsage-e4-v1"
+    assert 0.0 <= refreshed_issue.classification_confidence <= 1.0
+
+    # Other ML fields must remain untouched.
+    assert refreshed_issue.predicted_priority == "high"
+    assert refreshed_issue.duplicate_of_issue_id == 999
+    assert refreshed_issue.duplicate_similarity == 0.91
+
+
+def test_sync_preserves_prediction_when_content_is_unchanged(
     test_db,
     sample_github_issue,
 ):
@@ -95,17 +153,15 @@ def test_sync_preserves_ml_predictions(
 
     test_db.commit()
 
-    updated_issue = sample_github_issue.model_copy(
-        update={
-            "title": "Updated dashboard issue",
-        }
+    result = sync_github_issues(
+        test_db,
+        [sample_github_issue],
     )
-
-    sync_github_issues(test_db, [updated_issue])
 
     refreshed_issue = test_db.query(Issue).first()
 
-    assert refreshed_issue.title == "Updated dashboard issue"
+    assert result["predicted"] == 0
+
     assert refreshed_issue.predicted_category == "bug"
     assert refreshed_issue.predicted_priority == "high"
     assert refreshed_issue.classification_confidence == 0.94
@@ -132,6 +188,7 @@ def test_sync_handles_multiple_issues(
 
     assert result["created"] == 2
     assert result["updated"] == 0
+    assert result["predicted"] == 2
     assert result["total_processed"] == 2
 
     assert test_db.query(Issue).count() == 2

@@ -34,3 +34,17 @@ Thumbs.db
 
 # Logs
 *.log
+
+
+# Frontend dependencies and build output
+node_modules/
+dist/
+frontend/node_modules/
+frontend/dist/
+
+# Research datasets - licensing not yet clarified
+datasets/raw/
+datasets/processed/
+
+# Local experiment outputs
+*.db-journal

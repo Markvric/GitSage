@@ -1,0 +1,43 @@
+{
+    "model_version": "gitsage-e4-v1",
+    "algorithm": "LogisticRegression",
+    "dataset": "NLBSE 2024",
+    "training_records": 1500,
+    "repositories": [
+        "bitcoin/bitcoin",
+        "facebook/react",
+        "microsoft/vscode",
+        "opencv/opencv",
+        "tensorflow/tensorflow"
+    ],
+    "labels": [
+        "bug",
+        "feature",
+        "question"
+    ],
+    "title_weight": 1.0,
+    "body_weight": 2.0,
+    "class_weight": {
+        "bug": 2.0,
+        "feature": 1.0,
+        "question": 1.0
+    },
+    "vectorizer": {
+        "type": "TF-IDF",
+        "ngram_range": [
+            1,
+            2
+        ],
+        "min_df": 2,
+        "max_df": 0.95,
+        "sublinear_tf": true,
+        "max_features": 50000
+    },
+    "validation": {
+        "method": "5-fold GroupKFold by repository",
+        "accuracy": 0.6107,
+        "macro_f1": 0.6093,
+        "bug_recall": 0.624
+    },
+    "validation_note": "Metrics are exploratory cross-validation results. They are not independent final test-set metrics."
+}

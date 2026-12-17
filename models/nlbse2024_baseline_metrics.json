@@ -1,0 +1,56 @@
+{
+    "mode": "title_body",
+    "accuracy": 0.7493333333333333,
+    "macro_f1": 0.7486185486943596,
+    "weighted_f1": 0.7486185486943595,
+    "confusion_matrix": [
+        [
+            350,
+            66,
+            84
+        ],
+        [
+            31,
+            414,
+            55
+        ],
+        [
+            58,
+            82,
+            360
+        ]
+    ],
+    "classification_report": {
+        "bug": {
+            "precision": 0.7972665148063781,
+            "recall": 0.7,
+            "f1-score": 0.7454739084132055,
+            "support": 500.0
+        },
+        "feature": {
+            "precision": 0.7366548042704626,
+            "recall": 0.828,
+            "f1-score": 0.7796610169491526,
+            "support": 500.0
+        },
+        "question": {
+            "precision": 0.7214428857715431,
+            "recall": 0.72,
+            "f1-score": 0.7207207207207207,
+            "support": 500.0
+        },
+        "accuracy": 0.7493333333333333,
+        "macro avg": {
+            "precision": 0.7517880682827945,
+            "recall": 0.7493333333333334,
+            "f1-score": 0.7486185486943596,
+            "support": 1500.0
+        },
+        "weighted avg": {
+            "precision": 0.7517880682827947,
+            "recall": 0.7493333333333333,
+            "f1-score": 0.7486185486943595,
+            "support": 1500.0
+        }
+    }
+}

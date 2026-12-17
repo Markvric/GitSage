@@ -1,0 +1,220 @@
+[
+    {
+        "experiment": "TITLE ONLY",
+        "input_column": "title_clean",
+        "accuracy": 0.5153333333333333,
+        "macro_f1": 0.5118783929095242,
+        "weighted_f1": 0.5118783929095242,
+        "classification_report": {
+            "bug": {
+                "precision": 0.5187165775401069,
+                "recall": 0.388,
+                "f1-score": 0.4439359267734554,
+                "support": 500.0
+            },
+            "feature": {
+                "precision": 0.5743494423791822,
+                "recall": 0.618,
+                "f1-score": 0.5953757225433526,
+                "support": 500.0
+            },
+            "question": {
+                "precision": 0.45918367346938777,
+                "recall": 0.54,
+                "f1-score": 0.4963235294117647,
+                "support": 500.0
+            },
+            "accuracy": 0.5153333333333333,
+            "macro avg": {
+                "precision": 0.5174165644628923,
+                "recall": 0.5153333333333333,
+                "f1-score": 0.5118783929095242,
+                "support": 1500.0
+            },
+            "weighted avg": {
+                "precision": 0.5174165644628922,
+                "recall": 0.5153333333333333,
+                "f1-score": 0.5118783929095242,
+                "support": 1500.0
+            }
+        },
+        "confusion_matrix": [
+            [
+                194,
+                106,
+                200
+            ],
+            [
+                73,
+                309,
+                118
+            ],
+            [
+                107,
+                123,
+                270
+            ]
+        ],
+        "fold_results": [
+            {
+                "fold": 1,
+                "held_out_repositories": [
+                    "tensorflow/tensorflow"
+                ],
+                "training_records": 1200,
+                "testing_records": 300,
+                "accuracy": 0.4633333333333333,
+                "macro_f1": 0.4634861993160723
+            },
+            {
+                "fold": 2,
+                "held_out_repositories": [
+                    "opencv/opencv"
+                ],
+                "training_records": 1200,
+                "testing_records": 300,
+                "accuracy": 0.54,
+                "macro_f1": 0.534377531566541
+            },
+            {
+                "fold": 3,
+                "held_out_repositories": [
+                    "microsoft/vscode"
+                ],
+                "training_records": 1200,
+                "testing_records": 300,
+                "accuracy": 0.4666666666666667,
+                "macro_f1": 0.4486718640258463
+            },
+            {
+                "fold": 4,
+                "held_out_repositories": [
+                    "facebook/react"
+                ],
+                "training_records": 1200,
+                "testing_records": 300,
+                "accuracy": 0.5833333333333334,
+                "macro_f1": 0.5851682345961522
+            },
+            {
+                "fold": 5,
+                "held_out_repositories": [
+                    "bitcoin/bitcoin"
+                ],
+                "training_records": 1200,
+                "testing_records": 300,
+                "accuracy": 0.5233333333333333,
+                "macro_f1": 0.5218543031975946
+            }
+        ]
+    },
+    {
+        "experiment": "TITLE + BODY",
+        "input_column": "text",
+        "accuracy": 0.5826666666666667,
+        "macro_f1": 0.575147478995128,
+        "weighted_f1": 0.575147478995128,
+        "classification_report": {
+            "bug": {
+                "precision": 0.6774193548387096,
+                "recall": 0.378,
+                "f1-score": 0.4852374839537869,
+                "support": 500.0
+            },
+            "feature": {
+                "precision": 0.649090909090909,
+                "recall": 0.714,
+                "f1-score": 0.68,
+                "support": 500.0
+            },
+            "question": {
+                "precision": 0.488822652757079,
+                "recall": 0.656,
+                "f1-score": 0.5602049530315969,
+                "support": 500.0
+            },
+            "accuracy": 0.5826666666666667,
+            "macro avg": {
+                "precision": 0.6051109722288992,
+                "recall": 0.5826666666666668,
+                "f1-score": 0.575147478995128,
+                "support": 1500.0
+            },
+            "weighted avg": {
+                "precision": 0.6051109722288992,
+                "recall": 0.5826666666666667,
+                "f1-score": 0.575147478995128,
+                "support": 1500.0
+            }
+        },
+        "confusion_matrix": [
+            [
+                189,
+                86,
+                225
+            ],
+            [
+                25,
+                357,
+                118
+            ],
+            [
+                65,
+                107,
+                328
+            ]
+        ],
+        "fold_results": [
+            {
+                "fold": 1,
+                "held_out_repositories": [
+                    "tensorflow/tensorflow"
+                ],
+                "training_records": 1200,
+                "testing_records": 300,
+                "accuracy": 0.6033333333333334,
+                "macro_f1": 0.6023929882309913
+            },
+            {
+                "fold": 2,
+                "held_out_repositories": [
+                    "opencv/opencv"
+                ],
+                "training_records": 1200,
+                "testing_records": 300,
+                "accuracy": 0.6066666666666667,
+                "macro_f1": 0.5686465721040189
+            },
+            {
+                "fold": 3,
+                "held_out_repositories": [
+                    "microsoft/vscode"
+                ],
+                "training_records": 1200,
+                "testing_records": 300,
+                "accuracy": 0.5233333333333333,
+                "macro_f1": 0.527876164954786
+            },
+            {
+                "fold": 4,
+                "held_out_repositories": [
+                    "facebook/react"
+                ],
+                "training_records": 1200,
+                "testing_records": 300,
+                "accuracy": 0.5666666666666667,
+                "macro_f1": 0.5602746401570347
+            },
+            {
+                "fold": 5,
+                "held_out_repositories": [
+                    "bitcoin/bitcoin"
+                ],
+                "training_records": 1200,
+                "testing_records": 300,
+                "accuracy": 0.6133333333333333,
+                "macro_f1": 0.5886891267810966
+            }
+        ]
+    }
+]

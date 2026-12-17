@@ -34,6 +34,7 @@ def synchronize_repository(
 
     Pull requests are excluded during normalization.
     Existing issues are updated instead of duplicated.
+    ML predictions are generated for new or changed issues.
     """
 
     repository = f"{owner}/{repo}"
@@ -72,7 +73,7 @@ def synchronize_repository(
 
             normalized_issues.append(issue)
 
-        # Persist all normalized issues.
+        # Persist issues and generate ML predictions.
         sync_result = sync_github_issues(
             db,
             normalized_issues,
@@ -87,6 +88,7 @@ def synchronize_repository(
             "pull_requests_filtered": pull_requests_filtered,
             "created": sync_result["created"],
             "updated": sync_result["updated"],
+            "predicted": sync_result["predicted"],
             "total_processed": sync_result["total_processed"],
         }
 

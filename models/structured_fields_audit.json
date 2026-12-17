@@ -1,0 +1,173 @@
+{
+    "train": {
+        "total_records": 1500,
+        "records_with_structured_field": 263,
+        "records_without_structured_field": 1237,
+        "coverage": 0.17533333333333334,
+        "raw_values": {
+            "Feature": 12,
+            "feature": 10,
+            "Bug": 111,
+            "it's a *feature*.": 1,
+            "Feature / use case": 1,
+            "Feature (need better errors)": 1,
+            "Feature/Improvement": 1,
+            "Feature idea": 1,
+            "Feature Request": 36,
+            "bug": 6,
+            "Report a bug": 1,
+            "See below.": 1,
+            "bug? Maybe.": 1,
+            "I want to request a feature": 1,
+            "bug or v16 feature (dont know)": 1,
+            "A feature": 1,
+            "Improvement": 1,
+            "feature, that exists in previous releases of react": 1,
+            "Request a feature": 2,
+            "Ask a question": 1,
+            "Report a bug.": 1,
+            "error message of `batch.commit()` is confusing": 1,
+            "Reporting a bug, or at least trying to understand some spooky behavior \ud83d\udc7b": 1,
+            "- maybe bug?": 1,
+            "Question / feature": 1,
+            "Not sure if it is a bug or a feature yet. This relates to Hooks.": 1,
+            "Bug report.": 1,
+            "Feature : componentWillUpdate Discussion": 1,
+            "Bug, maybe": 1,
+            "Support": 41,
+            "Build/Install": 5,
+            "Others": 4,
+            "Performance": 1,
+            "Documentation Feature Request": 9,
+            "Documentation Bug": 3
+        },
+        "extraction_methods": {
+            "react_type_prompt": 61,
+            "issue_type_heading": 201,
+            "issue_type_inline": 1
+        },
+        "mapped_values": {
+            "feature": 67,
+            "bug": 121,
+            "question": 1
+        },
+        "mappable_records": 189,
+        "agreement": 161,
+        "disagreement": 28,
+        "agreement_rate": 0.8518518518518519,
+        "repository_statistics": {
+            "facebook/react": {
+                "total": 300,
+                "extracted": 61
+            },
+            "tensorflow/tensorflow": {
+                "total": 300,
+                "extracted": 202
+            },
+            "microsoft/vscode": {
+                "total": 300,
+                "extracted": 0
+            },
+            "bitcoin/bitcoin": {
+                "total": 300,
+                "extracted": 0
+            },
+            "opencv/opencv": {
+                "total": 300,
+                "extracted": 0
+            }
+        }
+    },
+    "test_descriptive_only": {
+        "total_records": 1500,
+        "records_with_structured_field": 265,
+        "records_without_structured_field": 1235,
+        "coverage": 0.17666666666666667,
+        "raw_values": {
+            "Feature I suppose.": 1,
+            "feature": 14,
+            "feature request": 2,
+            "Bug/unexpected behavior.": 1,
+            "Bug": 100,
+            "I think the production environment, React Devtools you should not show any information about the state or components. similar to redux Devtools.": 1,
+            "Feature": 8,
+            "bug": 5,
+            "Report a bug.": 1,
+            "It's a feature.": 1,
+            "It can be seen as a feature or a bug, depending on angle. Let's say it's an enhancement to how `lazy` works.": 1,
+            "Feature request": 1,
+            "Request a feature.": 1,
+            "A feature.": 1,
+            "I would like to request a new feature.": 1,
+            "Feature.": 1,
+            "Perhaps a bug, but could also be seen as a feature": 1,
+            "FEATURE REQUEST": 1,
+            "I want to request a feature.": 1,
+            "BUG or undefined behaviour": 1,
+            "I\u2019d like to request a feature.": 1,
+            "Bug, though there's a decent chance it's a Chrome/Google Translate one": 1,
+            "I want to request a *feature*.": 1,
+            "I don't actually know if it is a React bug or I don't understand JS properly": 1,
+            "question": 1,
+            "API design question about `useEffect": 1,
+            "Outdated README (maybe?)": 1,
+            "I want to report a bug.": 1,
+            "Feature (I believe)": 1,
+            "Probably a bug": 1,
+            "Hooks Clarification": 1,
+            "Report a bug": 1,
+            "seems it's a **bug**. \ud83d\ude15": 1,
+            "Question": 2,
+            "Question.": 1,
+            "more like a feature.": 1,
+            "Just questions": 1,
+            "this is a bug, or at least a request for more precise warnings and error messages.": 1,
+            "I think this is just a question.": 1,
+            "Request a feature I think": 1,
+            "Others": 3,
+            "Support": 44,
+            "Build/Install": 7,
+            "Feature Request": 36,
+            "Performance": 1,
+            "Documentation Feature Request": 6,
+            "Documentation Bug": 3
+        },
+        "extraction_methods": {
+            "react_type_prompt": 72,
+            "issue_type_heading": 192,
+            "issue_type_inline": 1
+        },
+        "mapped_values": {
+            "feature": 69,
+            "bug": 108,
+            "question": 4
+        },
+        "mappable_records": 181,
+        "agreement": 155,
+        "disagreement": 26,
+        "agreement_rate": 0.856353591160221,
+        "repository_statistics": {
+            "facebook/react": {
+                "total": 300,
+                "extracted": 73
+            },
+            "tensorflow/tensorflow": {
+                "total": 300,
+                "extracted": 192
+            },
+            "microsoft/vscode": {
+                "total": 300,
+                "extracted": 0
+            },
+            "bitcoin/bitcoin": {
+                "total": 300,
+                "extracted": 0
+            },
+            "opencv/opencv": {
+                "total": 300,
+                "extracted": 0
+            }
+        }
+    },
+    "mapping_policy": "Conservative exact-category mapping. Ambiguous values remain unmapped."
+}

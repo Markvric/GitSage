@@ -3,21 +3,52 @@ from sqlalchemy.orm import Session
 
 from app.database.models import Issue
 from app.schemas.issue import IssueCreate
+from app.ml.predictor import get_predictor
+
+
+def apply_prediction(issue: Issue) -> None:
+    """Generate and assign an ML prediction to an issue."""
+
+    predictor = get_predictor()
+
+    prediction = predictor.predict(
+        title=issue.title,
+        body=issue.body,
+    )
+
+    issue.predicted_category = prediction["predicted_category"]
+
+    issue.classification_confidence = (
+        prediction["classification_confidence"]
+    )
+
+    issue.prediction_model_version = (
+        prediction["prediction_model_version"]
+    )
+
+    issue.prediction_explanation = (
+        f"Predicted category: {prediction['predicted_category']}. "
+        f"Model score: "
+        f"{prediction['classification_confidence']:.4f}. "
+        f"Model: {prediction['prediction_model_version']}."
+    )
 
 
 def create_issue(db: Session, issue_data: IssueCreate) -> Issue:
-    """Create and persist a new GitHub issue."""
+    """Create an issue and generate its ML prediction."""
 
     issue = Issue(**issue_data.model_dump())
 
     try:
+        apply_prediction(issue)
+
         db.add(issue)
         db.commit()
         db.refresh(issue)
 
         return issue
 
-    except IntegrityError:
+    except Exception:
         db.rollback()
         raise
 
@@ -71,12 +102,15 @@ def sync_github_issues(
     """
     Insert new GitHub issues or update existing ones.
 
-    Existing ML predictions and duplicate-detection results
-    are deliberately preserved during synchronization.
+    New issues receive predictions automatically.
+
+    Existing predictions are preserved unless the issue's
+    title or body changes or no previous prediction exists.
     """
 
     created = 0
     updated = 0
+    predicted = 0
 
     source_fields = [
         "github_issue_id",
@@ -118,12 +152,32 @@ def sync_github_issues(
 
             if issue is None:
                 issue = Issue(**issue_values)
+
+                apply_prediction(issue)
+                predicted += 1
+
                 db.add(issue)
                 created += 1
 
             else:
+                old_title = issue.title
+                old_body = issue.body
+
                 for field, value in issue_values.items():
                     setattr(issue, field, value)
+
+                content_changed = (
+                    old_title != issue.title
+                    or old_body != issue.body
+                )
+
+                prediction_missing = (
+                    issue.predicted_category is None
+                )
+
+                if content_changed or prediction_missing:
+                    apply_prediction(issue)
+                    predicted += 1
 
                 updated += 1
 
@@ -132,6 +186,7 @@ def sync_github_issues(
         return {
             "created": created,
             "updated": updated,
+            "predicted": predicted,
             "total_processed": len(issue_data_list),
         }
 
