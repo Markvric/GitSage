@@ -6,7 +6,7 @@ This document provides a collection of public GitHub repositories that can be us
 
 Follow these steps:
 
-1. Launch GitSage.
+1. Run main.py then Launcher.py to Launch GitSage.
 2. Navigate to the **Repositories** section.
 3. Enter a GitHub repository in `owner/repository` format.
 4. Click **Sync GitHub Issues**.
